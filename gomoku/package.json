@@ -1,0 +1,22 @@
+{
+  "name": "gomoku-online",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "五子棋：本地双人 + 公网房间实时对战（Node + WebSocket，零构建前端）",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node tests/rules.test.mjs && node tests/rooms.test.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}
