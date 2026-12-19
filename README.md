@@ -10,7 +10,11 @@
 | 人机对战（5 档难度） | 纯静态文件 | 打开网页就能玩 |
 | **在线房间（联机）** | **Node 服务端（`node server/index.js`）** | 双方各自打开同一个网址 |
 
-> 线上地址：部署后自己填（例如 `https://gomoku.example.com`）。
+> 🌐 **在线试玩（GitHub Pages）**：<https://orange-w-hy.github.io/gomoku/>
+> 源码仓库：<https://github.com/orange-w-hy/gomoku> · 许可证：[MIT](LICENSE)
+>
+> 上面这个 Pages 地址是**静态版**（本地双人 + 人机 + 三套主题都能玩）；「在线房间」联机需要 Node 服务端，谁想联机就按 [第 2 节](#2-在线联机怎么部署给别人玩) 部署一个，再把新地址发给朋友。
+>
 > 界面有三套主题（浅色 / 深色 / **樱色·小樱主题**），v4 主打的樱色主题特色与配图见 [第 4 节](#4-主题小樱主题v4-特色)。
 > 重要：在线联机**必须有人部署 Node 服务端**；只放到 GitHub Pages 这类静态托管时，页面会自动检测到没有服务端，把「在线房间」入口置灰并提示去看部署说明，本地双人和人机照常可玩。
 
@@ -51,6 +55,8 @@ npm run build:static   # 生成 dist/（public/* + shared/）
    - Health Check Path：`/healthz`
 4. Create Web Service，等 1~2 分钟，得到一个 `https://xxx.onrender.com` 地址。
 5. 把这个地址发给朋友 → 首页进「在线房间」→ 创建房间 → 复制邀请链接发过去 → 双方点「准备」自动开局。
+
+> 当前仓库自带的静态演示站（GitHub Pages）是 <https://orange-w-hy.github.io/gomoku/>，只能本地双人 + 人机；在线联机的地址要等你按本节部署好之后才有。
 
 注意：
 
@@ -156,7 +162,7 @@ BASE_URL=https://<你的地址> node scripts/ui-test.mjs # 浏览器全流程（
 
 1. 推到 GitHub，仓库 **Settings → Pages → Build and deployment → Source 选 GitHub Actions**。
 2. 仓库已带 `.github/workflows/pages.yml`：每次 push `main` 自动执行 `node scripts/build-static.mjs`（把 `public/` 拷到 `dist/`，再把 `shared/` 拷到 `dist/shared/`）并发布 `dist/`。
-3. 等 Actions 跑完，访问 `https://<用户名>.github.io/<仓库名>/`。
+3. 等 Actions 跑完，访问 **<https://orange-w-hy.github.io/gomoku/>**（别人的仓库就是 `https://<用户名>.github.io/<仓库名>/`）。
 4. 页面启动时会请求 `/api/stats`；静态站没有这个接口，于是自动进入「静态模式」：顶部提示「本地双人、人机可玩；在线联机需部署 Node 服务端」，「在线房间」卡片变虚线禁用，点击只会展开部署说明。
 
 Vercel / Netlify：Build Command 填 `node scripts/build-static.mjs`，Output Directory 填 `dist`；不需要任何环境变量。
@@ -294,7 +300,11 @@ BASE_URL=https://<host> node scripts/ui-test.mjs
 
 ---
 
-## 9. 已知限制
+## 9. 许可证
+
+本项目采用 **MIT License**，详见仓库根目录的 [LICENSE](LICENSE)。可以自由使用、修改、分发和商用，保留版权声明即可。
+
+## 10. 已知限制
 
 1. 房间状态在内存中：单实例运行；重启或平台休眠后房间丢失。
 2. 房间仅靠 6 位房号 + 可选密码保护，链接长期有效直到进程重启或过期清理。
@@ -306,7 +316,7 @@ BASE_URL=https://<host> node scripts/ui-test.mjs
 
 ---
 
-## 10. 更新记录
+## 11. 更新记录
 
 **v4.1（当前）**
 
